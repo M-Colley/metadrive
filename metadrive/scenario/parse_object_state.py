@@ -96,7 +96,7 @@ def parse_full_trajectory(object_dict):
         p_1 = positions[current_idx][:2]
         p_2 = positions[current_idx + 1][:2]
         if norm(p_1[0] - p_2[0], p_1[1] - p_2[1]) > 100:
-            index = current_idx
+            index = current_idx + 1
             break
     positions = positions[:index]
     trajectory = copy.deepcopy(positions[:, :2])
