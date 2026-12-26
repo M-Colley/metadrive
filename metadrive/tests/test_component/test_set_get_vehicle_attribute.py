@@ -61,6 +61,11 @@ def test_set_get_vehicle_attribute(render=False):
             assert abs(env.agent.speed - env.agent.speed_km_h / 3.6) < 0.0001
             assert np.isclose(env.agent.velocity, env.agent.velocity_km_h / 3.6).all()
 
+        # integer components are valid, too
+        for direction in ([36, 0], [36.0, 0.0]):
+            env.agent.set_velocity_km_h(direction)
+            assert np.isclose(env.agent.velocity_km_h, [36, 0]).all()
+
     finally:
         env.close()
 

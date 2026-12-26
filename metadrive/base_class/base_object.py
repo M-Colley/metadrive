@@ -328,7 +328,7 @@ class BaseObject(BaseRunnable, MetaDriveType, ABC):
         )
 
     def set_velocity_km_h(self, direction: list, value=None, in_local_frame=False):
-        direction = np.array(direction)
+        direction = np.array(direction, dtype=float)
         if value is None:
             direction /= 3.6
         else:
